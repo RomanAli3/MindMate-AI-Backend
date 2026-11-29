@@ -135,6 +135,7 @@ const updateConversetionName=AsyncHandler(async(req,res)=>{
         throw new ApiError(400,"Enter new title")
 
     }
+    // # conversetion updated by new features 
     const conversetion = await ConversetionHistory.findById(conversetionId)
     if(!conversetion){
         throw new ApiError(400,"Conversetion not found")
