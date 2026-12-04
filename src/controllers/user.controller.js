@@ -218,4 +218,13 @@ const deleteUser=AsyncHandler(async(req,res)=>{
     .json(new ApiResponse( 200, user,"User deleted successfully"))
 })
 
-export {registerUser,loginUser,deleteUser,logoutUser,updatePassword}
+const getCurrentUser=AsyncHandler(async(req,res)=>{
+    const user=await User.findById(req.user._id).select('-password -refreshToken')
+    if(!user){
+        throw new ApiError(401,"unauthorized user login user")
+    }
+    res.status(200)
+    .json(new ApiResponse(200,user,"Loged in user profile fetched successfully"))
+})
+
+export {registerUser,loginUser,deleteUser,logoutUser,updatePassword,getCurrentUser}
