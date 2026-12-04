@@ -197,11 +197,10 @@ const updatePassword=AsyncHandler(async(req,res)=>{
         throw new ApiError(401,"Invalid old password")
     }
 
-    const updatedUser=await User.findByIdAndUpdate(
-        user._id,
-        {$set:{password:newPassword}},
-            { new: true }
-    ).select("-password -refreshToken")
+    user.password = newPassword;
+await user.save({ validateBeforeSave: true }); // Is se minlength validation aur bcrypt dono chalenge!
+
+const updatedUser = await User.findById(user._id).select("-password -refreshToken");
 
     res.status(200)
     .json(new ApiResponse(200,updatedUser,"Password is updated"))
